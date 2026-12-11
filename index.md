@@ -5,9 +5,7 @@ title: Privacy Policy — Bearer of the Scroll
 
 # Privacy Policy — Bearer of the Scroll
 
-**Published: December 6, 2026.**
-
-The advertising and consent provisions concerning version 1.2 take effect when version 1.2 is released. Until that release, they describe the planned update and do not imply that published version 1.1 uses advertising. The other provisions, including developer contact details and the support-correspondence retention policy, apply from December 6, 2026.
+**Last updated: December 11, 2026. The advertising provisions describe version 1.2, including its internal testing release.**
 
 Bearer of the Scroll for Android, package name **com.KamyakGames.BearerOfTheScroll**, is developed under the studio name **Hex Pix Mix**. This name does not by itself identify a registered legal entity.
 
@@ -19,25 +17,25 @@ No data protection officer or separate EU representative has been appointed. Ple
 
 Published version **1.1** does not include the new Google AdMob integration. This policy does not imply that version 1.1 already uses the advertising features planned for version 1.2. Game progress is stored locally.
 
-Planned version **1.2** introduces Google AdMob and Google's User Messaging Platform (UMP). The advertising provisions below describe the implementation prepared for that update. They do not mean that version 1.1 already processes advertising data. Development builds currently use the game's own AdMob App ID with Google's test ad unit IDs. Adult advertising is enabled subject to the consent checks described below. In the version 1.2 configuration described here, advertising is disabled for all players under 18 and for players who do not provide an age category.
+Version **1.2** introduces Google AdMob and Google's User Messaging Platform (UMP) and is currently available to internal testers through Google Play. Version 1.1 does not acquire these features retrospectively. Internal testing of the commercial configuration uses the game's own AdMob ad units with AdMob test mode enabled. Production advertising is intended to use these ad units outside the app-wide test mode. The advertising settings and permissions described below apply independently of whether a particular ad is available.
 
 ## Local game information
 
 The game stores completed and unlocked levels, the current run, remaining lives, and available scrolls on your device to save and resume gameplay. We do not receive these save files through the game and do not provide developer-operated accounts or cloud saves.
 
-Version 1.2 also stores one age category locally, separately from your game progress: under 13, 13–15, 16–17, 18 or older, or prefer not to say. We do not store a full date of birth or send this category to a developer-operated server. We do not send the selected age category as a custom advertising field. The category determines whether advertising and consent services are called.
+Earlier test versions could store an age category locally, separately from game progress: under 13, 13–15, 16–17, 18 or older, or prefer not to say. Version 1.2 no longer asks you to choose an age category. If a previously stored category exists, it is retained and used for advertising protection. New users are treated as having an unknown age; the game does not automatically record them as adults. We do not collect a full date of birth or upload the category to a developer-operated server. The original stored age category is not sent as a custom advertising field. However, the game sends age-related treatment signals to Google through its advertising and consent SDKs.
 
 The game does not ask for your name, email address, contacts, or precise GPS location to play.
 
 ## Intended audience and advertising protections
 
-The intended audience is players aged 13 and older, including teenagers and adults. PEGI 3 describes the game's content suitability; it does not establish a player's age or ability to consent to processing.
+The intended audience is adults aged 18 and older. The developer has enabled Google Play restrictions on access by minors. These store controls do not establish an individual player's age inside the game and do not erase age information from earlier installations. PEGI 3 describes content suitability, not the intended audience or a person's ability to consent.
 
-On first launch of version 1.2, a neutral age-group screen appears before the game calls Mobile Ads or UMP. No age group is preselected. You may choose “Prefer not to say” and continue playing. The selection is self-declared; it is not identity verification or parental permission. We do not request an identity document, full date of birth, or age-verification account.
+Version 1.2 opens without an age-selection or adulthood-confirmation screen. Applicable privacy messages may still appear. The game does not perform identity verification or use Google Play Age Signals to determine advertising eligibility.
 
-Advertising and UMP are disabled for players under 18 and for players whose age is unknown in this version's configuration. No rewarded or interstitial ad requests are made by the game for these groups. This conservative approach avoids relying on an assumed country-specific age of independent consent or an unverified classification of a minor as eligible for advertising.
+For unknown-age users and players previously identified as under 18, advertising requests use Google's Child treatment and a maximum content rating of G, restricting personalization and remarketing. Child treatment also restricts transmission of advertising identifiers as described by Google. In this release, rewarded ads remain unavailable for previously identified minors pending confirmation of the applicable dismissal requirements; eligible interstitial ads may be requested. Unknown-age users of this adult-targeted app may receive eligible rewarded and interstitial ads under Child treatment. Google's privacy permissions remain an additional requirement; these settings are not parental consent or a substitute for any consent required by law.
 
-For players aged 18 or older, eligible requests use a maximum advertising content rating of **G** without child or teen treatment. Personalized advertising is permitted only where the required permissions and consent have been obtained. Selecting an adult age group does not itself provide advertising consent.
+For players previously identified as aged 18 or older, eligible requests use a maximum advertising content rating of **G** without child or teen treatment. Personalized advertising is permitted only where the required permissions and consent have been obtained. A previously stored adult category does not itself provide advertising consent.
 
 All permitted ad requests use a maximum advertising content rating of **G**. This content filter is separate from age and privacy protections: it does not determine the player's age or provide consent. See [Google's advertising privacy information](https://policies.google.com/technologies/ads).
 
@@ -45,11 +43,11 @@ The game is not directed to children under 13. Parents or guardians with privacy
 
 ## Advertising formats
 
-Optional **rewarded advertisements** provide an in-game reward, restoration to exactly three lives, only after the SDK confirms the reward. Choosing to view an advertisement is not consent to personalized advertising.
+Optional **rewarded advertisements**, where eligible, restore the stock of lives and hints to three each, only after the SDK confirms the reward. Closing an ad without that confirmation does not grant the reward. Choosing to view an advertisement is not consent to personalized advertising.
 
 **Interstitial advertisements** may appear at selected transitions after successful level completion. The current schedule is after the first successful completion of levels 8, 11, 14, 17, 20, and every third level thereafter, when continuing to the next level. They are not triggered by losing, restarting, or replaying an already completed level.
 
-For eligible age groups only, advertisements may be loaded in advance after the age choice and consent checks permit requests. Advertising-related processing can therefore begin before an advertisement appears, including before choosing a rewarded ad or reaching the first interstitial placement.
+Eligible advertisements may be preloaded after advertising settings and privacy checks permit requests. Advertising-related processing can therefore begin before an advertisement appears, including before choosing a rewarded ad or reaching the first interstitial placement. Conservative advertising settings are applied during Android startup; the game explicitly initializes advertising and loads ads only after its privacy checks allow this. This does not claim that every Android SDK component remains inactive until the Unity interface appears.
 
 ## Information processed by Google
 
@@ -61,19 +59,19 @@ See [Google Mobile Ads data disclosure](https://developers.google.com/admob/unit
 
 ## UMP and privacy choices
 
-UMP is configured separately from Mobile Ads age treatment. It is not called for blocked age groups. For eligible adults, the UMP under-age-of-consent flag is false so that applicable regional privacy messages and choices can be presented. This flag is not an age-detection service or a substitute for assessing local law. We do not infer your country from your device language or collect a country selection. Players under 18 remain excluded from advertising even where a lower age of independent consent applies.
+UMP is configured separately from Mobile Ads age treatment. For previously identified adults, the UMP under-age-of-consent flag is false so applicable privacy messages and choices can be presented. For unknown-age users and previously identified minors, the game applies the conservative under-age-of-consent setting, which prevents UMP from requesting consent from that user. This does not establish a legal basis, provide parental permission, or mean no data is processed. The game does not infer a country from device language or treat Google Play distribution restrictions as proof of individual age.
 
 The game checks whether UMP permits ad requests before initializing advertising and before loading or showing either format. If requests are not permitted, gameplay continues without ads. Refusing personalization may still allow restricted advertisements if UMP permits them under your choices and applicable requirements. No in-game benefit is offered for providing advertising consent. If ads are unavailable or not permitted, an ad-based life restoration is unavailable; the existing game and menu options remain available. UMP handles consent-status and related technical information as part of these checks.
 
-Where UMP requires a privacy-options entry point for eligible players, the game displays **Privacy options** to review or change the available choices. You may withdraw consent through those controls without affecting the lawfulness of processing before withdrawal. Existing cached advertisements are discarded when opening these controls, and new requests remain subject to the updated consent status. Players in blocked groups have no UMP consent request to manage.
+Where UMP requires a privacy-options entry point, the PRIVACY menu in the main menu provides PRIVACY OPTIONS to review or change the available choices. You may withdraw consent through those controls without affecting the lawfulness of processing before withdrawal. Existing cached advertisements are discarded when opening these controls, and new requests remain subject to the updated SDK permission. If no privacy form is available for the current protected treatment, the policy link and developer contact remain available.
 
-The separate **Privacy policy** link is available on the age-group screen and in the main menu, including for players under 18 and those who do not provide an age category. It opens the policy website in your browser and does not require advertising consent. Loading that website requires an internet connection.
+The PRIVACY POLICY link is available in the main-menu PRIVACY menu to all players, regardless of stored age information or advertising permission. It opens the policy website in your browser and does not require advertising consent. Loading that website requires an internet connection.
 
 Android advertising-ID controls remain available through supported device settings. They do not delete data already received by Google. See [Google's advertising privacy information](https://policies.google.com/technologies/ads).
 
 ## Regional privacy rights
 
-For users in the European Economic Area, the United Kingdom and Switzerland, applicable privacy messages provide information about advertising purposes and partners and request consent where required. Consent can be changed through the available **Privacy options** controls. Consent to personalized ads is separate from permission to play or choosing to watch a rewarded ad. See [Google's EU User Consent Policy](https://www.google.com/about/company/user-consent-policy/).
+For users in the European Economic Area, the United Kingdom and Switzerland, applicable privacy messages provide information about advertising purposes and partners and request consent where required. Where a consent form is available, consent can be changed through the **Privacy options** controls. Under the protected treatment described above, the UMP consent form is suppressed and these controls may be unavailable. Contact the developer if you need to exercise privacy rights or have questions about processing. Consent to personalized ads is separate from permission to play or choosing to watch a rewarded ad. See [Google's EU User Consent Policy](https://www.google.com/about/company/user-consent-policy/).
 
 Depending on your US state of residence and whether its law applies, you may have rights to access, correct, delete or obtain a portable copy of personal data, and to opt out of its sale, sharing for cross-context behavioral advertising, or use for targeted advertising. Advertising-related disclosures to Google may fall within these definitions even when no money is paid for the data.
 
@@ -93,29 +91,29 @@ See also [How Google uses information from partner apps and sites](https://polic
 
 ## Purposes and legal bases
 
-Local saves provide the game's save and resume features; the local age category controls access to advertising services. Advertising and related measurement support the game, and support correspondence is used to answer requests. Where consent is required for advertising-related processing, including personalization or access to device information, it must be obtained before that processing. SDK permission to request an ad is not itself parental authorization or a legal basis for all processing. Google's policies and applicable privacy messages describe its processing.
+Local saves provide the game's save and resume features; any legacy age category helps determine advertising protection. Advertising and related measurement support the game, and support correspondence is used to answer requests. Where consent is required for advertising-related processing, including personalization or access to device information, it must be obtained before that processing. SDK permission to request an ad is not itself parental authorization or a legal basis for all processing. Google's policies and applicable privacy messages describe its processing.
 
 Where GDPR applies, our bases for processing are:
 
-- **Legitimate interests — Article 6(1)(f):** maintaining local game progress and preferences, applying the local age safeguard, answering voluntary support requests and retaining necessary correspondence to handle follow-up or legal claims. The interests are providing a usable game, preventing advertising access by excluded age groups, resolving player enquiries and defending legal rights. Processing must be necessary and balanced against your rights, with particular care for minors. Local information is not uploaded to a developer-operated server, an undisclosed age category is accepted, and support access and retention are limited as described here.
-- **Consent — Article 6(1)(a):** advertising-related processing for which consent is required, including personalized advertising. Consent to device storage or access is also obtained where applicable law requires it. Legitimate interests do not replace required consent. Choosing an adult age group or watching an ad is not such consent.
+- **Legitimate interests — Article 6(1)(f):** maintaining local game progress and preferences, applying the local age safeguard, answering voluntary support requests and retaining necessary correspondence to handle follow-up or legal claims. The interests are providing a usable game, applying conservative advertising protection, resolving player enquiries and defending legal rights. Processing must be necessary and balanced against your rights, with particular care for minors. Local information is not uploaded to a developer-operated server, no new age category is requested, and support access and retention are limited as described here.
+- **Consent — Article 6(1)(a):** advertising-related processing for which consent is required, including personalized advertising. Consent to device storage or access must also be obtained where applicable law requires it. The protected treatment described above does not by itself establish that such consent is unnecessary. Legitimate interests do not replace required consent. Previously choosing an adult age group or watching an ad is not such consent.
 - **Legal obligation — Article 6(1)(c):** processing necessary to respond to applicable GDPR rights requests and any retention specifically required by applicable law. This is not a general basis for advertising or indefinite retention.
 
 Google determines the bases for its own processing as described in its [Privacy Policy](https://policies.google.com/privacy) and the applicable privacy messages. These may include consent and legitimate interests, for example for security and fraud prevention. Permission from UMP to request an ad does not establish a legal basis for every purpose. Any restricted advertising remains subject to applicable consent requirements and choices.
 
-You do not have to provide your full date of birth or select a disclosed age group: “Prefer not to say” allows play without advertising. Advertising consent is not a condition of playing; if an ad cannot be provided, its optional reward is unavailable. Emailing support is voluntary, but without a reply address or sufficient details we may be unable to answer or resolve the request.
+You do not have to provide an age category, identity document or date of birth to play. Advertising consent is not a condition of ordinary gameplay; if an ad cannot be provided, its optional reward is unavailable. Emailing support is voluntary, but without a reply address or sufficient details we may be unable to answer or resolve the request.
 
-The game automatically uses the selected age category to enable or disable advertising as described above. Google may select personalized ads using information described in its policies where permitted. The game does not implement decisions producing legal or similarly significant effects under Article 22 GDPR. This does not claim that advertising involves no profiling.
+The game automatically applies the advertising protections described above using any legacy age information and a conservative default when none is available. Google may select personalized ads for known adults where permitted, as described in its policies. The game does not implement decisions producing legal or similarly significant effects under Article 22 GDPR. This does not claim that advertising involves no profiling.
 
 ## Retention, security, and deletion
 
-Local data remains until cleared or removed. Android Settings offers **Clear storage** or **Clear data** for the game; this resets progress and the stored age category. The age screen then appears again. There is no automatic age progression because no birth date is stored. Device backups and restoration are controlled separately by your operating system.
+Local data remains until cleared or removed. Android Settings offers Clear storage or Clear data for the game; this resets progress and any legacy age category. After a reset, the game uses the unknown-age advertising treatment and does not display an age screen. There is no automatic age progression because no birth date is stored. Device backups and restoration are controlled separately by your operating system.
 
 Google states that Mobile Ads SDK data is encrypted in transit using TLS. No security measure provides an absolute guarantee. Google sets retention periods for its data according to its purposes and policies. Clearing game data or uninstalling the game does not automatically delete data already transmitted to Google. See [Google's retention policy](https://policies.google.com/technologies/retention).
 
-From December 6, 2026, support correspondence is retained for up to **12 months after handling of the request is completed**, after which it is deleted. Correspondence may be retained longer where necessary for an unresolved dispute, a legal claim, or a mandatory legal requirement. In those cases, retention is limited to the period necessary for that purpose or required by law.
+From the effective date of this policy, support correspondence is retained for up to **12 months after handling of the request is completed**, after which it is deleted. Correspondence may be retained longer where necessary for an unresolved dispute, a legal claim, or a mandatory legal requirement. In those cases, retention is limited to the period necessary for that purpose or required by law.
 
-The game uses UMP to manage consent information; the game does not upload a separate consent register to a developer-operated server. The support-correspondence schedule does not set Google's SDK retention periods. Clearing app storage resets locally stored app and SDK preferences; it does not withdraw all permissions or delete records held remotely by Google.
+The game uses UMP to manage consent information; its reviewed implementation does not upload a separate consent register to a developer-operated server. The support-correspondence schedule does not set Google's SDK retention periods. Clearing app storage resets locally stored app and SDK preferences; it does not withdraw all permissions or delete records held remotely by Google.
 
 ## Contacting us
 
@@ -131,10 +129,7 @@ Where GDPR applies, you may object to processing based on legitimate interests f
 
 We will update this policy when practices change and provide additional notice or seek consent where required. The policy's address remains [https://pyotrkam.github.io/hex-pix-mix-privacy/](https://pyotrkam.github.io/hex-pix-mix-privacy/).
 
-Studio name: **Hex Pix Mix**
-
-Developer and data controller: **Pjotrs Kamjaks, individual, Riga, Latvia**
-
-Website: [https://pyotrkam.github.io/](https://pyotrkam.github.io/)
-
+Studio name: **Hex Pix Mix**  
+Developer and data controller: **Pjotrs Kamjaks, individual, Riga, Latvia**  
+Website: [https://pyotrkam.github.io/](https://pyotrkam.github.io/)  
 Email: [pyotrkamyak@gmail.com](mailto:pyotrkamyak@gmail.com)
